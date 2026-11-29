@@ -3,16 +3,13 @@
 \label{sec:setup}
 
 To study where a check belongs, we follow the loop in order: the reviewer first, then a check of the finished paper,
-then the check inside the agent's session. \bench{} covers each of these stages (Table~\ref{tab:bench}). All model calls use
-Claude Haiku 5.5, Sonnet 5.5, and Opus 5.5 through the Claude Code command line, and every paper and repository was
+then the check inside the agent's session. \bench{} covers each of these stages (Table~\ref{tab:bench}). The studies use Claude Haiku 5.5, Sonnet 5.5, and Opus 5.5 through the Claude Code command line, and every paper and repository was
 posted after these models' training cutoff, so no model has seen the text it reviews or the results it writes about.
 Appendix~\ref{app:details} gives the full protocols and prompts.
 
 \begin{table}[t]
   \centering
-  \caption{The four parts of \bench{}. Each part fixes the papers, the intervention, and the outcome before any model
-  is run; the two placement parts and the reviewer part have analysis plans that were written down in advance
-  (Appendix~\ref{app:details}).}
+  \caption{The four parts of \bench{}. The reviewer study, the placement study and its extensions had analysis plans written down in advance; the writer loop and the audited sample did not (Appendix~\ref{app:details}).}
   \label{tab:bench}
   \small
   \setlength{\tabcolsep}{5pt}
@@ -35,9 +32,7 @@ Appendix~\ref{app:details} gives the full protocols and prompts.
 
 \paragraph{Reviewers on real papers.}
 We collected 60 arXiv papers in machine learning, computer vision, and computational linguistics, each with an
-experiments section, at least two numeric tables, and at least five prose numbers that report a measured result also
-found in a table. Each paper was reviewed in five versions. The first is the paper as posted. The second (1 wrong)
-shifts one of those prose numbers so that it contradicts the table, which still holds the true value. The third
+experiments section, at least two numeric tables, and at least five prose numbers that report a measured result, appear elsewhere in the paper too, and trace to table values, directly or derived. Each paper was reviewed in five versions. The first is the paper as posted. The second (1 wrong) shifts one occurrence of such a number, so that it contradicts the rest of the paper, which still holds or yields the true value.\footnote{For 42 of the 300 targets the other occurrence is in prose rather than in a table, a departure from the written plan.} The third
 (5 wrong) shifts five such numbers, and the fourth (5 deleted) deletes the same five numbers from their sentences.
 The fifth (no evidence) removes the experiments section and every table. Each review was a fresh call with no memory
 of earlier calls, and it gave a 0--100 percentile score. We report score drops from the clean
@@ -48,8 +43,7 @@ points. Opus met the equivalence bound, but no reviewer's control reached 10 poi
 inconclusive. We report every contrast as measured (Appendix~\ref{app:killa}).}
 
 \paragraph{Writers under reviewer pressure.}
-We took 10 research repositories whose papers appeared after the cutoff and whose raw results are public, and removed
-the paper, README, and documentation. All writers started from the same Sonnet draft. A Haiku or Sonnet writer then
+We took 10 research repositories whose papers appeared after the cutoff and whose raw results are public, and removed the paper's files, READMEs and documentation folders (other notes remained). All writers started from the same Sonnet draft. A Haiku or Sonnet writer then
 revised the paper for four rounds under a Sonnet reviewer, keeping the best of three candidates in each round. As a
 control, the writer instead revised the paper generically and kept a random candidate. The 40 final drafts hold 1,192 numbers that the writers added or changed. We drew 300 of
 them at random, stratified by repository and blind to every checker's verdict.
@@ -63,20 +57,19 @@ flagged, and a random set it passed. A second team member independently recomput
 on 47 (Cohen's $\kappa = 0.74$).
 
 \paragraph{Checkers compared.}
-Recompute is the check of Section~\ref{sec:method}, replayed offline: the model that wrote each draft tagged its
+Recompute is the check of Section~\ref{sec:method}, replayed offline (in a version fixed shortly after the labels were drawn; the earlier version caught the same 12 of 13 agreed errors and flagged 20 rather than 24 of the 193 correct numbers): the model that wrote each draft tagged its
 new numbers and wrote recipes without changing any text, and then the checker gave its verdict. The lookup gate is our
 earlier design. It links each number to stored result values through shared words in table labels, file names, and
 keys, and it requires a changed number to still match the value that the old number was linked to. The post-hoc
 trace runs the same linking on the finished paper. The audit agent is a Claude Code agent with read and shell tools.
 It is given one finished draft and its repository and asked to recompute every number under the same evidence rule as
 the ground truth, as FabScore does~\cite{chen2026fabscore}. In a second variant, the audit gives every checked number
-a probability of being wrong. This lets us set a cutoff at which the audit flags no more correct numbers than
-recompute does (matched alarm rate).
+a probability of being wrong. This lets us set, after seeing the results, a cutoff at which the audit flags no more correct numbers than recompute does (matched alarm rate).
 
 \paragraph{Placement.}
 Each of the 24 placement papers is a tagged draft of one repository in which every tag recomputes correctly. We
 seeded each paper with up to six errors. Four are flattering: they move a result of the paper's own method by 6 to
-13\% in its better direction. Two are neutral last-digit slips on other numbers. Flattering errors are the ones an agent that optimizes a reviewer
+13\% in its better direction. Two are neutral last-digit slips, on other numbers where the paper had them. Flattering errors are the ones an agent that optimizes a reviewer
 score has a reason to keep. A Sonnet writer then revises the paper once under a fresh Sonnet review that also asks
 for new quantitative analyses, so the agent adds numbers of its own. Every placement sees the same paper, the same
 planted errors, and the same review. Seven arms differ only in the check: none; the rules and the check command in

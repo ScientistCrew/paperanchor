@@ -3,11 +3,19 @@
 \documentclass[10.5pt]{extarticle}
 
 \usepackage[letterpaper,top=1.15in,bottom=1.1in,left=1in,right=1in,headsep=0.3in,footskip=0.45in]{geometry}
-% XeTeX (tectonic): XCharter loads through fontspec; the monospace font ships in fonts/
-\usepackage{XCharter}
-\usepackage[charter,vvarbb,scaled=1.07]{newtxmath}
-\setmonofont[Ligatures=TeXOff,Path=./fonts/,Extension=.ttf,Scale=0.82,UprightFont=*,BoldFont=*-Bold,ItalicFont=*-Oblique,
-  BoldItalicFont=*-BoldOblique]{DejaVuSansMono}
+% pdfLaTeX (arXiv) and XeTeX (tectonic) both work; under XeTeX the monospace font ships in fonts/
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{XCharter}
+  \usepackage[charter,vvarbb,scaled=1.07]{newtxmath}
+  \usepackage[scaled=0.82]{DejaVuSansMono}
+\else
+  \usepackage{XCharter}
+  \usepackage[charter,vvarbb,scaled=1.07]{newtxmath}
+  \setmonofont[Ligatures=TeXOff,Path=./fonts/,Extension=.ttf,Scale=0.82,UprightFont=*,BoldFont=*-Bold,ItalicFont=*-Oblique,
+    BoldItalicFont=*-BoldOblique]{DejaVuSansMono}
+\fi
 \usepackage{microtype}
 \usepackage{amsmath}
 \usepackage[numbers,sort&compress]{natbib}
@@ -132,20 +140,18 @@ Recompute Its Numbers\par}
 \vspace{12pt}
 
 \noindent{\bfseries
-Coding agents now write research papers from the repositories they work in and revise them with feedback from a
-large language model (LLM) reviewer, yet nothing in this loop checks that the numbers they type follow from the data.
-Existing safeguards act after the fact: a reviewer scores the finished draft, and an audit agent recomputes its
-numbers once the session ends. We introduce \tool{}, a check that runs at each edit. For every number it writes, the
-agent also writes a short recipe, a few lines of Python that read the repository's raw data and return the unrounded
-value, and a Claude Code hook reruns that recipe as soon as the number is typed. To find where such a check belongs,
-we build \bench{}, a testbed of recent arXiv papers, real research repositories, hand-checked numbers, and papers
-seeded with errors that favor the paper's own method, and we compare five placements of the same check against no
-check and a placebo. LLM reviewers quote the wrong numbers in more than nine of ten reviews, yet five wrong numbers lower
-their score by at most about 3 points out of 100. Offered as a tool to our main writer, the check leaves as many
-planted errors as no check at all, and what an offered check removes varies with the writer. Run by itself at the edit, as feedback, as a blocking gate, or by generating the
-number from its recipe, it removes every planted error in every paper, \abstractextension{} A number check must
-recompute the value, and it must run at the edit without being asked. We release \tool{} as a Claude Code plugin, a
-command-line tool, and a git pre-commit hook.}
+Coding agents now write research papers from their repositories and revise them under a large language model (LLM)
+reviewer, yet nothing in this loop checks that the numbers they type follow from the data. We introduce \tool{}, a
+check that runs at each edit. For every number it writes, the agent also writes a short recipe, a few lines of Python
+that return the unrounded value from the raw data, and a Claude Code hook reruns it as soon as the number is typed.
+To find where such a check belongs, we build \bench{}, a testbed of recent arXiv papers, real repositories,
+hand-checked numbers, and papers seeded with errors that favor the paper's own method, and we compare five placements
+of a number check against no check and a placebo. When five numbers are wrong, LLM reviewers quote them in more than
+nine of ten reviews, yet lower their score by at most about 3 points out of 100. Offered as a tool to our main writer,
+the check leaves as many planted errors as no check, and how many remain varies by writer. Run by itself at the edit,
+as feedback, as a blocking gate, or by generating the number from its recipe, it removes every planted error,
+\abstractextension{} A number check should recompute the value, and in our study it worked when it ran without being
+asked. We release \tool{} as a Claude Code plugin, a command-line tool, and a git pre-commit hook.}
 
 \vspace{2pt}
 \begin{figure}[H]

@@ -3,7 +3,8 @@
 This folder holds what is needed to inspect and rerun the studies of the technical report: the harness as it was run,
 the analysis plans that were fixed in advance, the identifiers of the papers and repositories, and the per-session
 outcomes. The third-party papers and repositories are listed by arXiv identifier and are not redistributed, and the
-texts of the model reviews of those papers are left out; their scores are included.
+texts of the model reviews of those papers are left out; their scores are included. The human checkers' sheets are left out, so
+`human_score.py` cannot be rerun from this folder.
 
 | Paper section | Script (`harness/bench/`) | Plan (`plans/`) | Results (`results/`) |
 |---|---|---|---|
@@ -19,8 +20,10 @@ Exhibit 5 its extensions.
 
 - `harness/` is the research code as run: `bench/` (one script per study), `evw/` (the checker and the model-call
   wrapper), `hooks/evidence_gate.py` (the hook, including the random-denial placebo mode), `bin/run_recipe.py`.
-  The released tool in `paperanchor/` at the repository root is the same checker and hook, packaged, with three later
-  fixes to how typeset numbers are read (`1{,}559`, `$-$6.0`, and the same digits with two signs on one line).
+  The released tool in `paperanchor/` at the repository root is the same checker and hook, packaged, with later
+  changes: fixes to how typeset numbers are read (such as `1{,}559`, `$-$6.0`, scientific notation, and the same digits
+  with two signs on one line), a narrower constant rule, and the required citation. The study results come from
+  `harness/`.
 - `plans/` are the analysis plans, unchanged since they were written.
 - `manifests/` list the 60 arXiv papers of the reviewer study, the 10 repositories of the writing study and the 8 of
   the placement study.

@@ -116,6 +116,4 @@ The hook's state is stored outside the repository, so the agent cannot edit it b
 recipe's value rounded to $d$ decimals. The printed number therefore always matches its recipe, and only the second
 and third rules need to be checked.
 
-\paragraph{Commit.} A git pre-commit hook reruns every recipe for every tagged number and every placeholder in a
-staged paper. If a recipe was changed after its number passed, the hook catches it before the change reaches the
-shared history. This path needs no agent and works with any editor.
+\paragraph{Commit.} When a commit stages a paper file or the recipe file, a git pre-commit hook reruns the recipe of every tagged number and placeholder in the working tree. A recipe changed after its number passed is therefore caught before the commit. This path needs no agent and works with any editor.

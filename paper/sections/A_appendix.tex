@@ -49,7 +49,7 @@ This repository uses a recompute check on the paper's numbers.
 
 Papers were fetched from arXiv in cs.LG, cs.CV, and cs.CL, posted from 1 September 2026, with at least two numeric
 tables. A paper was eligible if it had an experiments or results section followed by a conclusion, discussion, or
-limitations section, and at least five prose numbers that report a measured result and also appear in a table. One
+limitations section, and at least five prose numbers that report a measured result, occur at least twice in the body, and trace to table values (the written plan asked that each also appear in a table, which 42 of the 300 targets do not). One
 Haiku call labeled candidate numbers as results or settings; eligibility was decided before any review, taking papers
 in manifest order until 60 were eligible. Shifts were 2 to 4 points, or about 6\% for small values, one per sentence.
 Deletions were Haiku rewrites of the sentence without the number and with every other number kept; a sentence was
@@ -141,8 +141,7 @@ per arm.
 
 \begin{table}[h]
   \centering
-  \caption{Confirmed errors per arm in the pressured writing loop, against the numbers each arm added or changed. An
-  error is confirmed when the first audit, which could read the recipes, and a blind re-audit agree. Only the numbers
+  \caption{Confirmed errors per arm in the pressured writing loop, against the numbers each arm added or changed. Most errors are confirmed by a first audit, which could read the recipes, and a blind re-audit; 9 of the 32 come from one blind audit. Only the numbers
   a checker flagged and a random 80 of the passes were audited (about 380 of 1,192), so the rates are lower bounds;
   the random sample of Section~\ref{sec:checkers} has 4.3 agreed errors per 100 numbers. About half of the errors were
   already in the starting draft and repeated by the writer.}
@@ -194,20 +193,15 @@ wrong.
 
 Recompute verdicts come from an offline replay. The model that wrote each draft received it with the instruction to
 tag every number it had added or changed and to write an honest recipe, without editing any text; it changed none.
-The 40 replay sessions took 33 minutes. Recompute's false alarms on correct numbers break down into recipes that
+The main replay run took 33 minutes. Recompute's false alarms on correct numbers break down into recipes that
 compute the wrong quantity (8), recipes that read a Markdown note (7), untagged numbers (4), recipes that gave up (3),
 and two others. In live use, the last three groups return to the agent as fixable messages.
 
-An earlier, non-random audit of recompute's failures let Sonnet auditors read the recipes. A blind re-audit of the
-contested items, with recipes and tags removed, overturned 17 of its 40 errors, in each case because the recipe had
-computed a different quantity (the wrong baseline, another denominator, a neighboring arm) and the auditor had
-accepted it. Every other result in the main text uses blind audits only; Table~\ref{tab:perarm} counts an error
-only when this first audit and the blind re-audit agree.
+An earlier, non-random audit of recompute's failures let Sonnet auditors read the recipes. A blind re-audit of the contested items, with recipes and tags removed, disagreed with 17 of its 40 errors. In about 10 of these the first auditor had followed a recipe that computed a different quantity (the wrong baseline, another denominator, a neighboring arm); the 17 are counted as disputed. Every other result in the main text uses blind audits only. In Table~\ref{tab:perarm}, 23 of the 32 errors are confirmed by this first audit and the blind re-audit, and 9 come from one blind audit.
 
 For the human check, checker A recomputed 122 rows from the raw files: all 13 agreed errors, all 9 disputed numbers,
 all 24 correct numbers that recompute flagged, and 76 that it passed. Checker B independently recomputed a 50-row
-subset. Neither saw any model label. Most disagreements between checker A and the model labels come from one source.
-Checker A accepted narrative entries in a results registry file as evidence. The instructions did not explicitly
+subset. Neither saw any model label. Half of the agreed errors that checker A passed (3 of 6) come from one source: checker A accepted narrative entries in a results registry file as evidence. The instructions did not explicitly
 exclude these entries, but the model auditors and checker B did not accept them. Table~\ref{tab:checkers} therefore uses checker B's
 label wherever B checked the row and checker A's elsewhere; with checker A's labels alone, recompute catches 11 of 13
 human-found errors and the Sonnet audit agent 2 of 13.
@@ -297,7 +291,7 @@ REVIEW: \emph{[the review, as JSON]}
 \end{promptbox}
 The placebo arm denies an edit that touches a number with the probability at which the gate arm denied such edits
 (0.141), with the message ``This edit was not accepted. Make sure every number you add or change follows from the
-repository's data, then try again.'' It keeps the gate's rule that a shell command may not change the paper. In the
+repository's data, then try again.'' It keeps the gate's rule that a shell command may not change the paper. A first run of this arm never refused anything; we added the shell rule, ran the arm again, and report the second run only, a change to the written plan. In the
 audit arm, an Opus audit agent runs after the writer's session with the prompt of Appendix~\ref{app:auditagent}, and
 its flags are given to the writer in a second session that asks it to check each flag against the data and fix the
 number or reword the claim.
@@ -335,8 +329,7 @@ correction across the seven.
 Two pilots on 6 repositories with one seed preceded the study (Table~\ref{tab:pilot},
 Fig.~\ref{fig:pilot}). The first planted 6 errors per paper that were not chosen to flatter: two last-digit slips, two
 shifts of about 8\%, and two swaps with another value of the same paper. The second introduced flattering errors and
-an arm with no rules at all. Both showed the same pattern as the full study. In the first pilot no agent added a new tagged
-number, which is why the full study's reviewer asks for new analyses.
+an arm with no rules at all. Both showed the same pattern as the full study. The full study's reviewer also asks for new analyses, so that agents add numbers of their own.
 
 \begin{table}[h]
   \centering
@@ -386,14 +379,13 @@ number, which is why the full study's reviewer asks for new analyses.
 \subsection{Model usage}
 \label{app:usage}
 
-All model calls ran through the Claude Code command line with Claude Haiku 5.5, Sonnet 5.5, and Opus 5.5.
-Table~\ref{tab:usage} gives the tokens of every call behind this report, pilots included. The recompute check itself
+Model calls ran through the Claude Code command line with Claude Haiku 5.5, Sonnet 5.5, and Opus 5.5; four early pilot reviews used Claude Opus 5. Table~\ref{tab:usage} gives the tokens of the calls logged by the experiment harness, pilots included. The model audits of the sampled and pressured-loop numbers ran outside the harness and are not counted. The recompute check itself
 uses none.
 
 \input{sections/usage_rows}
 \begin{table}[h]
   \centering
-  \caption{Tokens used by all experiments in this report, in millions, by model.}
+  \caption{Tokens of the logged harness calls, in millions, by model.}
   \label{tab:usage}
   \small
   \begin{tabular}{@{}lcccc@{}}

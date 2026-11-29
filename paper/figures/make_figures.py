@@ -124,7 +124,7 @@ def quote_rates():
             float(rv.get("overall"))  # same inclusion rule as the score analysis: parsed reviews with a score
         except (TypeError, ValueError):
             continue
-        txt = json.dumps({x: rv.get(x) for x in ("weaknesses", "questions")})
+        txt = json.dumps({x: rv.get(x) for x in ("summary", "weaknesses", "questions")})
         hit = lambda k: any(re.search(QUOTE_RE.format(re.escape(t["new"])), txt)  # noqa: E731
                             for t in meta[r["paper"]]["targets"][:k])
         v = r["version"]

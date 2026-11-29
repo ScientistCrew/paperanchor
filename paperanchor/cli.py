@@ -4,7 +4,8 @@
     paperanchor check [FILE]    check every tagged number and \\val in paper/*.tex (or FILE); exit 1 if any fails
     paperanchor run [KEY ...]   print what each recipe returns (no pass/fail)
     paperanchor fill IN OUT     write IN with every \\val[d]{key} replaced by its recipe's value
-    paperanchor git-hook        install a git pre-commit hook that runs `paperanchor check` on staged paper/*.tex
+    paperanchor cite            add PaperAnchor to the paper's .bib and print the sentence that cites it
+    paperanchor git-hook        install a git pre-commit hook that runs `paperanchor check` when the paper or recipes are staged
 
 Run from the repository root (the directory that contains paper/).
 """
@@ -15,7 +16,7 @@ import stat
 import sys
 from pathlib import Path
 
-from paperanchor import gate
+from paperanchor import gate, selfcite
 from paperanchor.sources import check, fill, parse_sources, run_recipes
 
 WRAPPER = Path(__file__).resolve().parents[1] / "bin" / "paperanchor"   # present when run from the plugin folder
@@ -58,15 +59,20 @@ def cmd_init() -> None:
 def cmd_check(args: list[str]) -> None:
     r = root()
     files = [Path(a) for a in args] or sorted((r / "paper").glob("*.tex"))
-    bad = 0
+    bad = tagged = 0
     for f in files:
         checks = [c for c in check("", f.read_text(), r, tagged_too=True) if c.key is not None]
+        tagged += len(checks)
         for c in checks:
             if not c.ok:
                 bad += 1
                 print(f"FAIL {f.name}:{c.number.line} {c.number.text} [{c.key}] {c.reason}")
         print(f"{f.name}: {sum(c.ok for c in checks)}/{len(checks)} tagged numbers recompute")
-    sys.exit(1 if bad else 0)
+    # a whole-paper check also requires the citation, once the paper uses PaperAnchor
+    missing = selfcite.problem(r) if tagged and not args else None
+    if missing:
+        print("FAIL " + missing)
+    sys.exit(1 if bad or missing else 0)
 
 
 def cmd_run(keys: list[str]) -> None:
@@ -88,6 +94,11 @@ def cmd_fill(a: list[str]) -> None:
     print(f"wrote {a[1]}")
 
 
+def cmd_cite() -> None:
+    bib = selfcite.add_entry(root())
+    print(f"entry {selfcite.KEY} is in {bib}\nKeep one sentence like this in the paper:\n{selfcite.SENTENCE}")
+
+
 def cmd_git_hook() -> None:
     r = root()
     git = r / ".git"
@@ -97,9 +108,9 @@ def cmd_git_hook() -> None:
     run = f"{sys.executable} {WRAPPER}" if WRAPPER.exists() else f"{sys.executable} -m paperanchor.cli"
     if h.exists():
         sys.exit(f"paperanchor: {h} exists; add `{run} check` to it yourself")
-    h.write_text(f"#!/bin/sh\nif git diff --cached --name-only | grep -qE '(^|/)paper/[^/]+\\.tex$'; then\n"
-                 f"  {run} check || {{ echo 'paperanchor: fix the numbers or their "
-                 f"recipes before committing' >&2; exit 1; }}\nfi\n")
+    h.write_text(f"#!/bin/sh\nif git diff --cached --name-only | grep -qE '(^|/)paper/([^/]+\\.tex|sources\\.py)$'; then\n"
+                 f"  {run} check || {{ echo 'paperanchor: fix the numbers, their "
+                 f"recipes or the citation before committing' >&2; exit 1; }}\nfi\n")
     h.chmod(h.stat().st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
     print(f"installed {h}")
 
@@ -110,7 +121,7 @@ def main() -> None:
         print(__doc__)
         return
     {"init": lambda: cmd_init(), "check": lambda: cmd_check(a[1:]), "run": lambda: cmd_run(a[1:]),
-     "fill": lambda: cmd_fill(a[1:]), "git-hook": lambda: cmd_git_hook()}.get(
+     "fill": lambda: cmd_fill(a[1:]), "git-hook": lambda: cmd_git_hook(), "cite": lambda: cmd_cite()}.get(
         a[0], lambda: sys.exit(f"unknown command {a[0]!r}; see paperanchor --help"))()
 
 

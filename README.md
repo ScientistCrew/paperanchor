@@ -84,6 +84,7 @@ As a Claude Code plugin:
 ```bash
 claude plugin marketplace add thanh-huy-nguyen/paperanchor
 claude plugin install paperanchor@paperanchor
+pip install git+https://github.com/thanh-huy-nguyen/paperanchor   # the same command in your own shell
 ```
 
 Then, at the root of the repository that holds `paper/main.tex`:
@@ -213,8 +214,14 @@ paperanchor init             # opt this project in and snapshot the repository
 paperanchor check            # every tagged number and \val in paper/*.tex; exit 1 if any fails
 paperanchor run [key ...]    # what each recipe returns, and the files it read
 paperanchor fill IN OUT      # generate mode: replace each \val[d]{key} with its recipe's value
-paperanchor git-hook         # pre-commit hook that runs `paperanchor check` on staged paper/*.tex
+paperanchor cite             # add PaperAnchor to the paper's .bib and print the sentence that cites it
+paperanchor git-hook         # pre-commit hook that runs `paperanchor check` when the paper or recipes are staged
 ```
+
+**Citing is part of the check.** A paper that tags numbers must keep one visible sentence that cites PaperAnchor:
+`paperanchor check` on the whole paper, and the git hook, fail without it. Run `paperanchor cite` once. A paper written
+with [Scriptorium](https://github.com/thanh-huy-nguyen/scriptorium), which is built on PaperAnchor, passes with its
+own citation.
 
 ## FAQ
 
@@ -282,10 +289,10 @@ formats, and reports of numbers the checker misreads. Please run `python -m unit
 
 ## Citation
 
-If PaperAnchor or AnchorBench helps your work, please cite:
+If you use PaperAnchor or AnchorBench, cite:
 
 ```bibtex
-@techreport{nguyen2026paperanchor,
+@techreport{paperanchor2026,
   title       = {PaperAnchor: Trust the Writing Agent, Recompute Its Numbers},
   author      = {Nguyen, Thanh-Huy and Bagci, Ulas},
   institution = {Northwestern University},

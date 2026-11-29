@@ -15,9 +15,8 @@ Readers of the finished paper trust every number in it to follow from the data. 
 is the error a co-author is least likely to catch and a later paper is most likely to cite. Yet no step in the loop
 above compares a typed number with the data behind it.
 
-Existing checks run after the writing is done. Either the reviewer is expected to notice the wrong number, or an
-audit agent recomputes the numbers of the finished
-paper~\cite{chen2026fabscore,shen2026reagent,autoresearchclaw2026,meng2026scientistone}. Both run long after the
+In this loop, the checks come after the writing is done. Either the reviewer is expected to notice the wrong number, or an
+tool audits the numbers of a composed draft, by rerunning code or by looking them up in a registry of logged values~\cite{chen2026fabscore,shen2026reagent,autoresearchclaw2026,meng2026scientistone}. Both run long after the
 error is made, which happens in a single edit, and both make assumptions about what errors look like. LLM reviewers
 raise integrity concerns and accept the paper anyway~\cite{badscientist2026}. An audit that matches printed numbers
 against stored values has a different problem. A revising agent computes new analyses from raw files that the
@@ -37,18 +36,14 @@ recipe, so the agent never types it. The check is deterministic, makes no model 
 Measuring placements needs a testbed in which the right answer is known, so we assembled \bench{}. It has four parts.
 The first is 60 arXiv papers posted after the models' training cutoff, each in five versions with planted and deleted
 numbers. The second is 10 research repositories with public raw results, in which agents write and revise papers
-under reviewer pressure. The third is a random sample of 300 numbers those agents wrote, audited blind by two models
-and recomputed by hand. The fourth is 24 papers seeded with errors that make the paper's own method look better
+under reviewer pressure. The third is a random sample of 300 numbers those agents wrote, audited blind by two models, with 122 of them recomputed by hand. The fourth is 24 papers seeded with errors that make the paper's own method look better
 (flattering errors), each revised under five placements of the check and two controls.
 
-Reviewers find the planted wrong numbers and quote them in their reviews, but their scores stay where they were:
-\emph{the review names the error, but the score does not reflect it}. Writers that revise under review add many
-numbers. Almost all of them are correct values computed from raw data. A lookup of stored values and a trace of the
-finished paper both miss the few wrong ones, and recomputing the agent's own recipe finds them. Whether the check then
+Reviews quote the planted wrong numbers, but the scores move little: \emph{the review text carries the error, and the score barely reflects it}. Writers that revise under review add many
+numbers. Almost all of them are correct values computed from raw data. A lookup of stored values misses most of the few wrong ones, a trace of the finished paper cannot separate real from shifted numbers on large repositories, and recomputing the agent's own recipe finds nearly all of them. Whether the check then
 helps depends entirely on where it runs. When it is only offered as a tool to our main writer, as many planted errors
 remain as with no check, and how much an offered check removes changes with the writer. When it runs by itself at the
-edit, it removes every planted error, for three writer models and for a writer told to keep its results favorable. A
-placebo that refuses edits just as often, without checking anything, does no better than no check.
+edit, it removes every planted error, for three writer models and for a writer told to keep its results favorable. A placebo that refuses edits at the gate's edit-denial rate, without checking anything, leaves most of the errors in place.
 
 Our core contributions are:
 \begin{itemize}

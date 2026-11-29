@@ -377,7 +377,7 @@ def main():
                                         fc="white", ec=SLATE, lw=0.7, zorder=6))
             ax.add_patch(Rectangle((cx + bw / 2 - 0.03 * bw - 0.01, cy0 + 0.195), 0.03 * bw, 0.05, fc=ERROR_TXT,
                                    ec="none", zorder=7))
-            label(ax, cx, cy0 + 0.09, "score moves 3 of 100", fc_)
+            label(ax, cx, cy0 + 0.09, "moves 2–3 of 100", fc_)
 
     # groups in session order
     yb = BY0 + 0.27

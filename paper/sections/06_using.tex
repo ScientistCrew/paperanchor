@@ -11,6 +11,7 @@ The plugin is installed once and stays inactive until a project opts in. A proje
 \begin{lstlisting}[language=bash]
 $ claude plugin marketplace add thanh-huy-nguyen/paperanchor
 $ claude plugin install paperanchor@paperanchor
+$ pip install git+https://github.com/thanh-huy-nguyen/paperanchor   # the command in your own shell
 $ cd my-project && paperanchor init     # creates paper/sources.py and snapshots the repository
 \end{lstlisting}
 The paper's preamble gains two lines that make the tags invisible in the typeset output. Nothing else about the
@@ -42,7 +43,7 @@ and a number that does not follow comes back with the value the data gives.
     changes fails \\
     Shell command that changes the paper & Keep the change; report failures & Revert the change \\
     Agent stops & Nothing & Keep the session going while a tagged number fails, up to 3 times \\
-    Commit (git hook) & \multicolumn{2}{l}{Recheck every tagged number in staged papers; refuse the commit on a failure} \\
+    Commit (git hook) & \multicolumn{2}{l}{Recheck all tagged numbers if paper or recipes are staged} \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -68,6 +69,7 @@ pre-commit hook. A co-author who edits a number by hand is held to the same reci
 \paragraph{What to watch for.}
 Three engineering failures appeared in our early runs, and each made a broken hook look like one that passed. A hook
 that exceeded its timeout did nothing. An agent that changed directory made the hook look for the paper in the wrong
-place. A hook that covered only the edit tools missed an agent that edited the paper through the shell. \tool{} now
-logs every decision, finds the project root from the edited file, and covers shell commands. If a check can fail
-silently, users should assume it has failed until its log shows otherwise.
+place. A hook that covered only the edit tools missed an agent that edited the paper through the shell. \tool{} can now log every decision (set \code{PAPERANCHOR\_LOG}), finds the project root from the edited file for edits, and covers shell commands. A check that can fail silently should be run with its log on.
+
+\paragraph{Citing.}
+A paper that tags numbers keeps one visible sentence citing \tool{}. The command \code{paperanchor cite} adds the bibliography entry and prints the sentence, and a whole-paper \code{paperanchor check}, including the commit hook, fails without it. This rule was added after the experiments and plays no part in them.
