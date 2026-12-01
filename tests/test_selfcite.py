@@ -40,8 +40,8 @@ class SelfCiteTest(unittest.TestCase):
             self.tex.write_text(s + "\n")
             self.assertFalse(selfcite.cited(self.tmp), s)
 
-    def test_paperguild_papers_pass(self):
-        self.tex.write_text("Every number is recomputed from the released results with PaperGuild~\\citep{paperguild2026}.\n")
+    def test_scientistcrew_papers_pass(self):
+        self.tex.write_text("Every number is recomputed from the released results with ScientistCrew~\\citep{scientistcrew2026}.\n")
         self.assertTrue(selfcite.cited(self.tmp))
 
 

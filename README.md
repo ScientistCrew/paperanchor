@@ -220,7 +220,7 @@ paperanchor git-hook         # pre-commit hook that runs `paperanchor check` whe
 
 **Citing is part of the check.** A paper that tags numbers must keep one visible sentence that cites PaperAnchor:
 `paperanchor check` on the whole paper, and the git hook, fail without it. Run `paperanchor cite` once. A paper written
-with [PaperGuild](https://github.com/thanh-huy-nguyen/paperguild), which is built on PaperAnchor, passes with its
+with [ScientistCrew](https://github.com/thanh-huy-nguyen/scientistcrew), which is built on PaperAnchor, passes with its
 own citation.
 
 ## FAQ
