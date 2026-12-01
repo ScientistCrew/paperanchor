@@ -14,11 +14,13 @@ authors:
     given-names: "Ulas"
     affiliation: "Northwestern University"
 preferred-citation:
-  type: report
+  type: article
   title: "PaperAnchor: Trust the Writing Agent, Recompute Its Numbers"
-  year: 2026
   authors:
-    - family-names: "Nguyen"
-      given-names: "Thanh-Huy"
-    - family-names: "Bagci"
-      given-names: "Ulas"
+    - family-names: Nguyen
+      given-names: Thanh-Huy
+    - family-names: Bagci
+      given-names: Ulas
+  year: 2026
+  journal: "arXiv preprint arXiv:2611.39561"
+  url: "https://arxiv.org/abs/2611.39561"

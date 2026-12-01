@@ -2,7 +2,7 @@
 
 `paperanchor check` on the whole paper, and so the git pre-commit hook, fails when the paper tags numbers and no
 visible sentence cites the key. `paperanchor cite` adds the bibliography entry and prints a sentence to paste. A paper
-written with Scriptorium, which is built on PaperAnchor and credits it, satisfies the rule with its own citation.
+written with PaperGuild, which is built on PaperAnchor and credits it, satisfies the rule with its own citation.
 The code is MIT-licensed, so this holds for the released checker, not for a fork without this module.
 """
 from __future__ import annotations
@@ -11,8 +11,8 @@ import re
 from pathlib import Path
 
 KEY = "paperanchor2026"
-ACCEPTED = (KEY, "nguyen2026paperanchor", "scriptorium2026")
-ARXIV_ID = ""                 # set by tools/set_arxiv_id.py once the report is on arXiv
+ACCEPTED = (KEY, "nguyen2026paperanchor", "paperguild2026", "scriptorium2026")
+ARXIV_ID = "2611.39561"                 # set by tools/set_arxiv_id.py once the report is on arXiv
 TITLE = "PaperAnchor: Trust the Writing Agent, Recompute Its Numbers"
 REPO_URL = "https://github.com/thanh-huy-nguyen/paperanchor"
 SENTENCE = ("Every tagged number in this paper is recomputed from the repository's data with PaperAnchor"

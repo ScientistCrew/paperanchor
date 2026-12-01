@@ -220,7 +220,7 @@ paperanchor git-hook         # pre-commit hook that runs `paperanchor check` whe
 
 **Citing is part of the check.** A paper that tags numbers must keep one visible sentence that cites PaperAnchor:
 `paperanchor check` on the whole paper, and the git hook, fail without it. Run `paperanchor cite` once. A paper written
-with [Scriptorium](https://github.com/thanh-huy-nguyen/scriptorium), which is built on PaperAnchor, passes with its
+with [PaperGuild](https://github.com/thanh-huy-nguyen/paperguild), which is built on PaperAnchor, passes with its
 own citation.
 
 ## FAQ
@@ -292,12 +292,12 @@ formats, and reports of numbers the checker misreads. Please run `python -m unit
 If you use PaperAnchor or AnchorBench, cite:
 
 ```bibtex
-@techreport{paperanchor2026,
-  title       = {PaperAnchor: Trust the Writing Agent, Recompute Its Numbers},
-  author      = {Nguyen, Thanh-Huy and Bagci, Ulas},
-  institution = {Northwestern University},
-  year        = {2026},
-  url         = {https://github.com/thanh-huy-nguyen/paperanchor}
+@article{paperanchor2026,
+  title   = {PaperAnchor: Trust the Writing Agent, Recompute Its Numbers},
+  author  = {Nguyen, Thanh-Huy and Bagci, Ulas},
+  journal = {arXiv preprint arXiv:2611.39561},
+  year    = {2026},
+  url     = {https://arxiv.org/abs/2611.39561}
 }
 ```
 
