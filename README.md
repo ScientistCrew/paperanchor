@@ -11,22 +11,9 @@
 <p align="center">
   <a href="https://github.com/ScientistCrew/paperanchor/actions/workflows/tests.yml"><img alt="tests" src="https://github.com/ScientistCrew/paperanchor/actions/workflows/tests.yml/badge.svg"></a>
   <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-2D4B73">
-  <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-none-2F5D62">
-  <img alt="No model calls" src="https://img.shields.io/badge/model%20calls-zero-2F5D62">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-4E2A84"></a>
 </p>
 
-<p align="center">
-  <a href="#install">Install</a> ·
-  <a href="#how-it-works">How it works</a> ·
-  <a href="#results">Results</a> ·
-  <a href="#modes">Modes</a> ·
-  <a href="#faq">FAQ</a> ·
-  <a href="experiments">AnchorBench</a> ·
-  <a href="#citation">Citation</a>
-</p>
-
----
 
 **Your coding agent just wrote the results section. Is 84.8% really in the data?**
 
