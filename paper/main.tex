@@ -31,7 +31,7 @@
 \usepackage{listings}
 \usepackage[most]{tcolorbox}
 \usepackage[colorlinks=true,linkcolor=nwpurple,citecolor=nwpurple,urlcolor=nwpurple,
-  pdftitle={PaperAnchor: Trust the Writing Agent, Recompute Its Numbers},pdfauthor={Thanh-Huy Nguyen, Ulas Bagci}]{hyperref}
+  pdftitle={PaperAnchor: Trust the Writing Agent, Recompute Its Numbers},pdfauthor={Thanh-Huy Nguyen, Ulas Bagci},pdfkeywords={AI scientist, agentic science, LLM agents, reproducibility, numerical verification, automated scientific writing, Claude Code}]{hyperref}
 
 % ---------------------------------------------------------------------------------------------------------------- colors
 \definecolor{nwpurple}{HTML}{4E2A84}
@@ -140,8 +140,8 @@ Recompute Its Numbers\par}
 \vspace{12pt}
 
 \noindent{\bfseries
-Coding agents now write research papers from their repositories and revise them under a large language model (LLM)
-reviewer, yet nothing in this loop checks that the numbers they type follow from the data. We introduce \tool{}, a
+In agentic science, coding agents act as AI scientists: they write research papers from their repositories and revise them
+under a large language model (LLM) reviewer, yet nothing in this loop checks that the numbers they type follow from the data. We introduce \tool{}, a
 check that runs at each edit. For every number it writes, the agent also writes a short recipe, a few lines of Python
 that return the unrounded value from the raw data, and a Claude Code hook reruns it as soon as the number is typed.
 To find where such a check belongs, we build \bench{}, a testbed of recent arXiv papers, real repositories,
@@ -152,6 +152,9 @@ the check leaves as many planted errors as no check, and how many remain varies 
 as feedback, as a blocking gate, or by generating the number from its recipe, it removes every planted error,
 \abstractextension{} A number check should recompute the value, and in our study it worked when it ran without being
 asked. We release \tool{} as a Claude Code plugin, a command-line tool, and a git pre-commit hook.}
+
+\vspace{2pt}
+\noindent{\footnotesize\color{muted}\textbf{Keywords:} AI scientist, agentic science, LLM agents, reproducibility, numerical verification, scientific writing.}
 
 \vspace{2pt}
 \begin{figure}[H]
