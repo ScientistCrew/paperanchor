@@ -4,12 +4,12 @@
 
 <p align="center">
   <a href="paper/paperanchor.pdf"><img alt="Paper" src="https://img.shields.io/badge/paper-PDF-8E2332?style=for-the-badge"></a>
-  <a href="https://thanh-huy-nguyen.github.io/paperanchor/"><img alt="Project page" src="https://img.shields.io/badge/project-page-4E2A84?style=for-the-badge"></a>
+  <a href="https://scientistcrew.github.io/paperanchor/"><img alt="Project page" src="https://img.shields.io/badge/project-page-4E2A84?style=for-the-badge"></a>
   <a href="#install"><img alt="Claude Code plugin" src="https://img.shields.io/badge/Claude%20Code-plugin-9A6A1F?style=for-the-badge"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/thanh-huy-nguyen/paperanchor/actions/workflows/tests.yml"><img alt="tests" src="https://github.com/thanh-huy-nguyen/paperanchor/actions/workflows/tests.yml/badge.svg"></a>
+  <a href="https://github.com/ScientistCrew/paperanchor/actions/workflows/tests.yml"><img alt="tests" src="https://github.com/ScientistCrew/paperanchor/actions/workflows/tests.yml/badge.svg"></a>
   <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-2D4B73">
   <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-none-2F5D62">
   <img alt="No model calls" src="https://img.shields.io/badge/model%20calls-zero-2F5D62">
@@ -82,9 +82,9 @@ The check is deterministic plain Python with **no dependencies**. On most papers
 As a Claude Code plugin:
 
 ```bash
-claude plugin marketplace add thanh-huy-nguyen/paperanchor
+claude plugin marketplace add ScientistCrew/paperanchor
 claude plugin install paperanchor@paperanchor
-pip install git+https://github.com/thanh-huy-nguyen/paperanchor   # the same command in your own shell
+pip install git+https://github.com/ScientistCrew/paperanchor   # the same command in your own shell
 ```
 
 Then, at the root of the repository that holds `paper/main.tex`:
@@ -106,7 +106,7 @@ That is all. The hooks stay silent in any project without `paper/sources.py`.
 <summary><b>Without Claude Code</b>: command-line tool, CI, and a git hook</summary>
 
 ```bash
-pip install git+https://github.com/thanh-huy-nguyen/paperanchor
+pip install git+https://github.com/ScientistCrew/paperanchor
 paperanchor check          # exit 1 if any tagged number fails, so it runs in CI
 paperanchor git-hook       # pre-commit hook: a co-author editing by hand meets the same recipes
 ```
@@ -220,7 +220,7 @@ paperanchor git-hook         # pre-commit hook that runs `paperanchor check` whe
 
 **Citing is part of the check.** A paper that tags numbers must keep one visible sentence that cites PaperAnchor:
 `paperanchor check` on the whole paper, and the git hook, fail without it. Run `paperanchor cite` once. A paper written
-with [ScientistCrew](https://github.com/thanh-huy-nguyen/scientistcrew), which is built on PaperAnchor, passes with its
+with [ScientistCrew](https://github.com/ScientistCrew/scientistcrew), which is built on PaperAnchor, passes with its
 own citation.
 
 ## FAQ

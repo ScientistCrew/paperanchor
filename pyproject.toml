@@ -17,7 +17,7 @@ keywords = ["latex", "papers", "research", "reproducibility", "agents", "claude-
 paperanchor = "paperanchor.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/thanh-huy-nguyen/paperanchor"
+Homepage = "https://github.com/ScientistCrew/paperanchor"
 
 [tool.setuptools]
 packages = ["paperanchor"]

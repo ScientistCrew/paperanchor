@@ -9,9 +9,9 @@ and what happens in a session, and which choices our measurements support.
 The plugin is installed once and stays inactive until a project opts in. A project opts in by having a file
 \code{paper/sources.py}, which \code{paperanchor init} creates:
 \begin{lstlisting}[language=bash]
-$ claude plugin marketplace add thanh-huy-nguyen/paperanchor
+$ claude plugin marketplace add ScientistCrew/paperanchor
 $ claude plugin install paperanchor@paperanchor
-$ pip install git+https://github.com/thanh-huy-nguyen/paperanchor   # the command in your own shell
+$ pip install git+https://github.com/ScientistCrew/paperanchor   # the command in your own shell
 $ cd my-project && paperanchor init     # creates paper/sources.py and snapshots the repository
 \end{lstlisting}
 The paper's preamble gains two lines that make the tags invisible in the typeset output. Nothing else about the

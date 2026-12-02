@@ -14,7 +14,7 @@ KEY = "paperanchor2026"
 ACCEPTED = (KEY, "nguyen2026paperanchor", "scientistcrew2026", "paperguild2026", "scriptorium2026")
 ARXIV_ID = "2611.39561"                 # set by tools/set_arxiv_id.py once the report is on arXiv
 TITLE = "PaperAnchor: Trust the Writing Agent, Recompute Its Numbers"
-REPO_URL = "https://github.com/thanh-huy-nguyen/paperanchor"
+REPO_URL = "https://github.com/ScientistCrew/paperanchor"
 SENTENCE = ("Every tagged number in this paper is recomputed from the repository's data with PaperAnchor"
             "~\\cite{" + KEY + "}.")
 MIN_WORDS = 8

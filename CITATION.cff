@@ -5,7 +5,7 @@ type: software
 version: 0.1.0
 date-released: 2026-11-20
 license: MIT
-repository-code: "https://github.com/thanh-huy-nguyen/paperanchor"
+repository-code: "https://github.com/ScientistCrew/paperanchor"
 authors:
   - family-names: "Nguyen"
     given-names: "Thanh-Huy"

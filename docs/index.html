@@ -7,11 +7,11 @@
 <meta name="description" content="PaperAnchor reruns a recipe for every number an AI coding agent types into a paper, at the moment it is typed. A Claude Code plugin, a command-line tool, and a git hook.">
 <meta property="og:title" content="PaperAnchor: Trust the Writing Agent, Recompute Its Numbers">
 <meta property="og:description" content="Every planted error removed in 24 of 24 papers when the check runs at the edit. Zero model calls, no dependencies.">
-<meta property="og:image" content="https://thanh-huy-nguyen.github.io/paperanchor/assets/social_preview.png">
-<meta property="og:url" content="https://thanh-huy-nguyen.github.io/paperanchor/">
+<meta property="og:image" content="https://scientistcrew.github.io/paperanchor/assets/social_preview.png">
+<meta property="og:url" content="https://scientistcrew.github.io/paperanchor/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://thanh-huy-nguyen.github.io/paperanchor/assets/social_preview.png">
+<meta name="twitter:image" content="https://scientistcrew.github.io/paperanchor/assets/social_preview.png">
 <link rel="icon" type="image/png" href="assets/logo_tile.png">
 <style>
 @font-face{font-family:"Source Serif";src:url(fonts/SourceSerif4-Regular.ttf) format("truetype");font-weight:400;font-style:normal;font-display:swap}
@@ -125,8 +125,8 @@ footer img{height:22px;width:auto}
       <a href="#how">How it works</a>
       <a href="#results">Results</a>
       <a href="#install">Install</a>
-      <a href="https://github.com/thanh-huy-nguyen/paperanchor/blob/main/paper/paperanchor.pdf">Paper</a>
-      <a class="gh" href="https://github.com/thanh-huy-nguyen/paperanchor">View on GitHub</a>
+      <a href="https://github.com/ScientistCrew/paperanchor/blob/main/paper/paperanchor.pdf">Paper</a>
+      <a class="gh" href="https://github.com/ScientistCrew/paperanchor">View on GitHub</a>
     </div>
   </div>
 </nav>
@@ -142,8 +142,8 @@ footer img{height:22px;width:auto}
       <p class="authors"><b>Thanh-Huy Nguyen</b> &nbsp;·&nbsp; <b>Ulas Bagci</b> &nbsp;·&nbsp; Northwestern University</p>
       <div class="btns">
         <a class="btn primary" href="#install">Install in 30 seconds</a>
-        <a class="btn ghost" href="https://github.com/thanh-huy-nguyen/paperanchor/blob/main/paper/paperanchor.pdf">Read the paper</a>
-        <a class="btn ghost" href="https://github.com/thanh-huy-nguyen/paperanchor">Code</a>
+        <a class="btn ghost" href="https://github.com/ScientistCrew/paperanchor/blob/main/paper/paperanchor.pdf">Read the paper</a>
+        <a class="btn ghost" href="https://github.com/ScientistCrew/paperanchor">Code</a>
       </div>
     </div>
     <div class="term"><img src="assets/demo.gif" alt="A writing agent types 84.8%, PaperAnchor reports that the recipe gives 81.84, and the agent restores 81.8%"></div>
@@ -225,13 +225,13 @@ test accuracy.</pre></div>
   <div class="wrap">
     <h2>Install in 30 seconds</h2>
     <p class="sub">Install the plugin once. It stays silent until a project opts in with <code>paperanchor init</code>.</p>
-    <div class="code"><span class="label">terminal</span><pre id="i1">claude plugin marketplace add thanh-huy-nguyen/paperanchor
+    <div class="code"><span class="label">terminal</span><pre id="i1">claude plugin marketplace add ScientistCrew/paperanchor
 claude plugin install paperanchor@paperanchor
 cd my-project &amp;&amp; paperanchor init</pre><button class="copy" data-t="i1">Copy</button></div>
     <div class="cols" style="margin-top:20px">
       <div class="code"><span class="label">paper preamble</span><pre id="i2">\providecommand{\src}[1]{}
 \providecommand{\val}[2][1]{}</pre><button class="copy" data-t="i2">Copy</button></div>
-      <div class="code"><span class="label">without Claude Code</span><pre id="i3">pip install git+https://github.com/thanh-huy-nguyen/paperanchor
+      <div class="code"><span class="label">without Claude Code</span><pre id="i3">pip install git+https://github.com/ScientistCrew/paperanchor
 paperanchor check      <span class="c"># CI: exit 1 on a failure</span>
 paperanchor git-hook   <span class="c"># pre-commit hook</span></pre><button class="copy" data-t="i3">Copy</button></div>
     </div>
@@ -255,7 +255,7 @@ paperanchor git-hook   <span class="c"># pre-commit hook</span></pre><button cla
   <div class="wrap">
     <img src="assets/northwestern.svg" alt="Northwestern University">
     <span>PaperAnchor is MIT licensed. Fonts: Source Serif 4 and Cormorant Garamond (SIL OFL), DejaVu Sans Mono.</span>
-    <a href="https://github.com/thanh-huy-nguyen/paperanchor">github.com/thanh-huy-nguyen/paperanchor</a>
+    <a href="https://github.com/ScientistCrew/paperanchor">github.com/ScientistCrew/paperanchor</a>
   </div>
 </footer>
 
