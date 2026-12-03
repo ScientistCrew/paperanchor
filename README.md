@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="paper/paperanchor.pdf"><img alt="Paper" src="https://img.shields.io/badge/paper-PDF-8E2332?style=for-the-badge"></a>
+  <a href="https://arxiv.org/abs/2611.39561"><img alt="arXiv 2611.39561" src="https://img.shields.io/badge/arXiv-2611.39561-8E2332?style=for-the-badge"></a>
   <a href="https://scientistcrew.github.io/paperanchor/"><img alt="Project page" src="https://img.shields.io/badge/project-page-4E2A84?style=for-the-badge"></a>
   <a href="#install"><img alt="Claude Code plugin" src="https://img.shields.io/badge/Claude%20Code-plugin-9A6A1F?style=for-the-badge"></a>
 </p>
@@ -140,7 +140,7 @@ A number passes when three rules hold:
 
 We built **AnchorBench** to measure where a number check belongs in a writing agent's loop: 60 recent arXiv papers
 for reviewers, 10 real research repositories for writers, 300 human-checked numbers, and 24 papers seeded with errors
-that flatter the paper's own method. Full details are in the [paper](paper/paperanchor.pdf).
+that flatter the paper's own method. Full details are in the [paper](https://arxiv.org/abs/2611.39561).
 
 | Where the check sits | Planted errors left per paper (of up to 6) | Agent turns per paper |
 |:--|:--:|:--:|
