@@ -290,7 +290,7 @@ If you use PaperAnchor or AnchorBench, cite:
 
 ## License
 
-MIT. The figure fonts in `paper/figures/fonts/` and `docs/fonts/` (Source Serif 4 and Cormorant Garamond) are under
+MIT, copyright BagciLab (Thanh-Huy Nguyen and Ulas Bagci). The figure fonts in `paper/figures/fonts/` and `docs/fonts/` (Source Serif 4 and Cormorant Garamond) are under
 the SIL Open Font License.
 
 <p align="center"><sub>Made at Northwestern University.</sub></p>
